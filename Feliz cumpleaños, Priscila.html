@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños, Priscila</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--pink:#ff7eb6;--gold:#ffc857;--mint:#a6edcf;--violet:#6c3df4;--cream:#fff4e6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--cream);background:#1a0b2e linear-gradient(120deg,#1a0b2e,#3b1a7a,#7a2a8f,#d94f8a,#3b1a7a,#1a0b2e);background-size:500% 500%;animation:bg 22s ease infinite;overflow-x:hidden}
+@keyframes bg{50%{background-position:100% 50%}}
+.rays{position:fixed;left:50%;top:40%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:repeating-conic-gradient(rgba(255,200,87,.12) 0 6deg,transparent 6deg 14deg);animation:spin 90s linear infinite;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000,transparent 55%);mask-image:radial-gradient(circle,#000,transparent 55%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sky,.floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.4)}}
+.fl{position:absolute;bottom:-70px;opacity:.85;animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--dx),-120vh) rotate(var(--r))}}
+
+/* sobre */
+#intro{position:fixed;inset:0;display:flex;flex-direction:column;gap:34px;align-items:center;justify-content:center;z-index:5;cursor:pointer;text-align:center;transition:opacity 1s,visibility 1s}
+#intro.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(78vw,340px);aspect-ratio:1.4;animation:float 3.5s ease-in-out infinite;perspective:800px}
+@keyframes float{50%{transform:translateY(-12px)}}
+.env .back{position:absolute;inset:0;background:#e0507f;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.env .paper{position:absolute;left:8%;right:8%;top:6%;bottom:6%;background:var(--cream);border-radius:6px;transition:transform 1s .5s;z-index:1}
+.env .front{position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,#ff9ac4,#ff6b9d);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(#ffa3cb,#ff7eb6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.seal{position:absolute;left:50%;top:54%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#e8a317);display:grid;place-items:center;font:22px Pacifico,cursive;color:#5a2a00;z-index:4;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:opacity .4s}
+#intro.open .flap{transform:rotateX(180deg);z-index:0}
+#intro.open .paper{transform:translateY(-45%)}
+#intro.open .seal{opacity:0}
+.hint{font:22px Pacifico,cursive;color:var(--gold);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;transform:scale(.96)}}
+
+/* carta */
+main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:28px 14px 60px;opacity:0;visibility:hidden;transition:opacity 1.4s}
+main.show{opacity:1;visibility:visible}
+.frame{width:min(100%,560px);padding:7px;border-radius:26px;background:repeating-linear-gradient(45deg,#fff 0 6px,#111 6px 12px);box-shadow:0 0 70px rgba(255,126,182,.5);transform:translateY(40px) scale(.96);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+main.show .frame{transform:none}
+.gold{position:relative;border:5px solid var(--gold);border-radius:20px;padding:12px;background:linear-gradient(160deg,#ff8a5c,#ff4f9a)}
+.inner{position:relative;overflow:hidden;border:3px solid #111;border-radius:12px;padding:34px 20px 34px;text-align:center;background:radial-gradient(circle at 50% 8%,rgba(255,255,255,.1) 0 80px,transparent 81px),linear-gradient(#2a1160,#1a0b3a)}
+.cf{position:absolute;width:58px;height:58px;z-index:3;animation:spin 14s linear infinite}
+.cf.a{left:-14px;top:-14px}.cf.b{right:-14px;top:-14px}.cf.c{left:-14px;bottom:-14px}.cf.d{right:-14px;bottom:-14px}
+.eye{display:block;margin:0 auto 6px;width:56px;height:34px;animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+h1{font:400 clamp(30px,8.4vw,46px)/1.2 Pacifico,cursive;margin:.1em 0 .2em;background:linear-gradient(90deg,var(--gold),var(--pink),var(--mint),var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:300% 0}}
+.halo{position:relative;width:min(58vw,220px);aspect-ratio:1;margin:14px auto 6px;border-radius:50%;background:#0b0420;box-shadow:0 0 0 4px var(--gold),0 0 0 8px #111,0 0 40px var(--pink);display:grid;place-items:center}
+.halo b{font:400 clamp(70px,22vw,120px)/1 Pacifico,cursive;color:var(--cream);text-shadow:0 0 18px var(--pink),0 0 46px var(--violet);animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 28px var(--gold),0 0 70px var(--pink);transform:scale(1.05)}}
+.halo i{position:absolute;font-style:normal;color:var(--gold);animation:tw 2.4s ease-in-out infinite}
+.crew{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:20px 0 10px}
+.crew svg{width:30%;max-width:124px;height:auto;overflow:visible}
+.stick{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(7deg)}}
+.chibi{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.plush{animation:boing 2.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes boing{0%,100%{transform:scale(1,1)}40%{transform:scale(1.07,.92)}70%{transform:translateY(-12px) scale(.96,1.06)}}
+.glowc{animation:gl 2s ease-in-out infinite;transform-origin:50px 50px}
+@keyframes gl{50%{opacity:.45;transform:scale(1.12)}}
+.sep{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0}
+.sep svg{width:26px;height:26px}
+p.r{font-size:clamp(15px,4vw,18px);line-height:1.75;margin:0 auto 18px;max-width:46ch;opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
+p.r.in{opacity:1;transform:none}
+.final{font:400 clamp(22px,6.4vw,32px)/1.35 Pacifico,cursive;color:var(--gold);text-shadow:0 0 18px rgba(255,126,182,.7)}
+button{margin-top:10px;font:800 16px Nunito,sans-serif;padding:12px 24px;border:3px solid #111;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--pink));color:#2a1160;cursor:pointer;box-shadow:0 5px 0 #111;transition:transform .15s,box-shadow .15s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #111}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tape{width:100vw;margin-top:34px;overflow:hidden;transform:rotate(-2deg);background:var(--gold);border-block:3px solid #111}
+.tape div{display:inline-block;white-space:nowrap;padding:8px 0;font:800 18px Nunito,sans-serif;color:#1a0b2e;animation:mq 18s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.cfx{position:fixed;left:50%;top:45%;width:10px;height:14px;z-index:9;pointer-events:none;animation:pop 2.2s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(720deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="flower" viewBox="0 0 40 40"><g fill="#ffb3d1" stroke="#d94f8a" stroke-width="1.2"><ellipse cx="20" cy="10" rx="7" ry="10"/><ellipse cx="20" cy="10" rx="7" ry="10" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10" rx="7" ry="10" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10" rx="7" ry="10" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10" rx="7" ry="10" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4.5" fill="#ffc857" stroke="#b9770e"/></symbol>
+<symbol id="eye" viewBox="0 0 40 24"><path d="M2 12Q20-4 38 12Q20 28 2 12Z" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="20" cy="12" r="6" fill="#6c3df4"/><circle cx="20" cy="12" r="2.5" fill="#111"/></symbol>
+<symbol id="spark" viewBox="0 0 40 40"><path d="M20 0Q23 17 40 20Q23 23 20 40Q17 23 0 20Q17 17 20 0Z" fill="#ffc857"/></symbol>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#6b6f76"/><stop offset=".45" stop-color="#e3e6ea"/><stop offset="1" stop-color="#70747b"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ff9ac4"/><stop offset="1" stop-color="#ff9ac400"/></radialGradient>
+<pattern id="plaid" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#4a3322"/><rect width="3" height="10" x="2" fill="#a8743f" opacity=".7"/><rect width="10" height="3" y="2" fill="#a8743f" opacity=".7"/><rect width="1" height="10" x="7" fill="#1f1510"/></pattern>
+</defs>
+</svg>
+
+<div class="rays"></div>
+<div class="sky" id="sky"></div>
+<div class="floaters" id="fl"></div>
+
+<div id="intro" role="button" tabindex="0" aria-label="Abrir la carta">
+  <div class="env"><div class="back"></div><div class="paper"></div><div class="front"></div><div class="flap"></div><div class="seal">18</div></div>
+  <div class="hint">Una carta para vos, Priscila</div>
+</div>
+
+<main id="main">
+  <div class="frame"><div class="gold">
+    <svg class="cf a"><use href="#flower"/></svg><svg class="cf b"><use href="#flower"/></svg><svg class="cf c"><use href="#flower"/></svg><svg class="cf d"><use href="#flower"/></svg>
+    <div class="inner">
+      <svg class="eye" viewBox="0 0 40 24"><use href="#eye"/></svg>
+      <h1>Feliz cumpleaños, Priscila</h1>
+      <div class="halo"><i style="left:12%;top:20%">✦</i><i style="right:10%;top:30%;animation-delay:.7s">✦</i><i style="left:22%;bottom:14%;animation-delay:1.3s">✦</i><b>18</b></div>
+
+      <div class="crew" aria-hidden="true">
+        <svg class="stick" viewBox="0 0 100 200"><circle cx="50" cy="50" r="44" fill="#ffffff14" stroke="#cfd3d8" stroke-width="4"/><circle class="glowc" cx="50" cy="50" r="32" fill="url(#gl)"/><rect class="glowc" x="42" y="22" width="16" height="46" rx="8" fill="#fff" opacity=".9"/><rect x="30" y="90" width="40" height="16" rx="4" fill="url(#metal)"/><rect x="38" y="104" width="24" height="88" rx="12" fill="url(#metal)"/><rect x="44" y="122" width="6" height="18" rx="3" fill="#4d5057"/></svg>
+        <svg class="chibi" viewBox="0 0 120 160"><ellipse cx="60" cy="62" rx="40" ry="38" fill="#5a3a2a"/><ellipse cx="60" cy="72" rx="32" ry="28" fill="#ffe0cc"/><path d="M42 74Q48 80 54 74M66 74Q72 80 78 74" stroke="#2a2220" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="84" rx="6" ry="4" fill="#ffb3b3" opacity=".8"/><ellipse cx="80" cy="84" rx="6" ry="4" fill="#ffb3b3" opacity=".8"/><path d="M57 87Q60 89 63 87" stroke="#2a2220" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M16 58Q18 8 60 8Q102 8 104 58Q60 42 16 58Z" fill="#4a3f3d" stroke="#2a2220" stroke-width="2"/><path d="M22 56Q60 72 98 56Q60 46 22 56Z" fill="#352c2a" stroke="#2a2220" stroke-width="2"/><text x="60" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#ffc857" font-family="Nunito,sans-serif">18</text><rect x="36" y="98" width="48" height="38" rx="9" fill="url(#plaid)" stroke="#2a2220" stroke-width="2"/><circle cx="32" cy="122" r="7" fill="#ffe0cc"/><circle cx="88" cy="122" r="7" fill="#ffe0cc"/><rect x="42" y="134" width="15" height="18" fill="#1f3a5a"/><rect x="63" y="134" width="15" height="18" fill="#1f3a5a"/><ellipse cx="49" cy="153" rx="10" ry="4" fill="#e7d94a"/><ellipse cx="71" cy="153" rx="10" ry="4" fill="#e7d94a"/></svg>
+        <svg class="plush" viewBox="0 0 120 120"><circle cx="60" cy="68" r="47" fill="#a6edcf" stroke="#86dcb9" stroke-width="7" stroke-dasharray="2 5"/><circle cx="60" cy="68" r="42" fill="#b8f2d9"/><ellipse cx="32" cy="30" rx="11" ry="7" fill="#fff" transform="rotate(-25 32 30)"/><ellipse cx="88" cy="30" rx="11" ry="7" fill="#fff" transform="rotate(25 88 30)"/><circle cx="40" cy="62" r="8" fill="#111"/><ellipse cx="80" cy="60" rx="11" ry="12" fill="#fff"/><circle cx="78" cy="62" r="6" fill="#111"/><path d="M44 86Q58 76 76 88Q70 102 56 99Q46 97 44 86Z" fill="#111"/></svg>
+      </div>
+
+      <p class="r">Ya llegaste a los 18 y quería tomarme un momento para desearte un día de verdad lindo.</p>
+      <div class="sep" aria-hidden="true"><svg><use href="#spark"/></svg><svg><use href="#flower"/></svg><svg><use href="#spark"/></svg></div>
+      <p class="r">Aunque apenas llevamos casi cuatro meses conociéndonos, te agarré muchísimo aprecio en este tiempo. La verdad es que charlar con vos o compartir un rato me ayuda un montón a despejarme y olvidarme de los malos ratos que paso, y me gustaría creer que yo también te sirvo de apoyo o te hago pasar un buen momento cuando tenés días pesados.</p>
+      <p class="r">Aunque a veces no parezca o no sea tan expresivo, sos alguien muy importante para mí y valoro mucho tenerte cerca.</p>
+      <div class="sep" aria-hidden="true"><svg viewBox="0 0 40 24" style="width:40px"><use href="#eye"/></svg><svg><use href="#flower"/></svg><svg viewBox="0 0 40 24" style="width:40px"><use href="#eye"/></svg></div>
+      <p class="r">Este 3 de diciembre solo quiero que la pases bien en tu día, que disfrutes con la gente que querés y que nada feo te pase en todo el día.</p>
+      <p class="r final">¡Te deseo lo mejor en esta nueva etapa!</p>
+      <button id="more" type="button">🎉 Más confeti</button>
+    </div>
+  </div></div>
+  <div class="tape" aria-hidden="true"><div id="tape"></div></div>
+</main>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var sky=$('#sky'),fl=$('#fl'),i;
+for(i=0;i<70;i++){var s=document.createElement('span');s.className='star';s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:'+Math.random()*3+'s;transform:scale('+(.5+Math.random())+')';sky.appendChild(s)}
+var kinds=[['flower',34],['eye',38],['spark',22],['flower',46],['spark',16]];
+for(i=0;i<22;i++){var k=kinds[i%kinds.length],d=document.createElement('div'),h=k[0]==='eye'?k[1]*.6:k[1];d.className='fl';
+d.style.cssText='left:'+Math.random()*96+'%;--dx:'+(Math.random()*120-60)+'px;--r:'+(Math.random()*360-180)+'deg;animation-duration:'+(14+Math.random()*16)+'s;animation-delay:-'+Math.random()*20+'s';
+d.innerHTML='<svg width="'+k[1]+'" height="'+h+'" viewBox="0 0 40 '+(k[0]==='eye'?24:40)+'"><use href="#'+k[0]+'"/></svg>';fl.appendChild(d)}
+var t='EN- ✦ CORTIS ✦ 18 AÑOS ✦ 3 DE DICIEMBRE ✦ ♡ ✦ ',tp='';for(i=0;i<16;i++)tp+=t;$('#tape').textContent=tp;
+var colors=['#ffc857','#ff7eb6','#a6edcf','#6c3df4','#fff4e6','#ff6b6b'];
+function burst(n){for(var j=0;j<n;j++){var c=document.createElement('span');c.className='cfx';var a=Math.random()*Math.PI*2,r=120+Math.random()*320;
+c.style.cssText='background:'+colors[j%colors.length]+';--x:'+Math.cos(a)*r+'px;--y:'+(Math.sin(a)*r-60+Math.random()*160)+'px;border-radius:'+(j%3?'2px':'50%');
+document.body.appendChild(c);setTimeout(function(el){return function(){el.remove()}}(c),2300)}}
+var intro=$('#intro'),main=$('#main'),opened=false;
+function open(){if(opened)return;opened=true;intro.classList.add('open');
+setTimeout(function(){burst(80)},900);
+setTimeout(function(){intro.classList.add('gone');main.classList.add('show');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.25});
+document.querySelectorAll('p.r').forEach(function(p){io.observe(p)})},1700)}
+intro.addEventListener('click',open);
+intro.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+$('#more').addEventListener('click',function(){burst(90)});
+})();
+</script>
+</body>
+</html>
